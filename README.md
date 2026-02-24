@@ -74,5 +74,6 @@ CNN with the same hyper-parameters has been trained 30 times, and gives the foll
 + After the update to Tensorflow 2.20.0: **99.10%** of accuracy.</br>(the model is saved in "model/mnist_cnn.h5".)
 
 + Diagram of convolution:
-![Diagrama do modelo](assets/nn.svg)
-
+<div style="background-color:white; display:inline-block; padding:10px">
+  <img src="assets/nn.svg" width="500"/>
+</div>
