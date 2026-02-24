@@ -57,12 +57,10 @@ Trained model is saved as "model/model.ckpt".
 + `<model_directory>` is the location where a model to be testes is saved. Please do not specify filename of "model.ckpt".
 + `<batch_size>` is employed to reduce burden of memory of machine. The number of test data is 10,000 for MNIST. Different batch_size gives the same result, but requiring different memory size.
 
-You may command like `python mnist_cnn_test.py --model-dir model/model01_99.61 --batch-size 5000 --use-ensemble False`.
-
 ### Test ensemble prediction
 `python mnist_cnn_test.py --model-dir <model_directory> --batch-size <batch_size> --use-ensemble True`
 
-+ `<model_directory>` is the location of root directory. The root directory contains the sub-directories containg each model.
++ `<model_directory>` is the location of root directory containg each models.
 
 You may command like `python mnist_cnn_test.py --model-dir model --batch-size 5000 --use-ensemble True`.
 
@@ -70,10 +68,10 @@ You may command like `python mnist_cnn_test.py --model-dir model --batch-size 50
 
 CNN with the same hyper-parameters has been trained 30 times, and gives the following results.
 + A single model : **99.61%** of accuracy.</br>(the model is saved in "model/model01_99.61".)
-+ Ensemble prediction : **99.72%** of accuracy.</br>(All 5 models under "model/" are used. I found the collection of 5 models by try and error.)
 
-**99.72%** of accuracy is the **5th** rank according to [Here](http://rodrigob.github.io/are_we_there_yet/build/classification_datasets_results.html).
+## After update to Tensorflow 2.20.0
 
-## Acknowledgement
++ After the update to Tensorflow 2.20.0: **99.10%** of accuracy.</br>(the model is saved in "model/mnist_cnn.h5".)
 
-This implementation has been tested on Tensorflow r0.12.
+
+
