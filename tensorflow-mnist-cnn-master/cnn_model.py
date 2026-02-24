@@ -1,36 +1,30 @@
-# Some code was borrowed from https://github.com/petewarden/tensorflow_makefile/blob/master/tensorflow/models/image/mnist/convolutional.py
-from __future__ import absolute_import
-from __future__ import division
-from __future__ import print_function
-
+# cnn_model.py
 import tensorflow as tf
-import tensorflow.contrib.slim as slim
+from tensorflow.keras import layers, models
 
-# Create model of CNN with slim api
-def CNN(inputs, is_training=True):
-    batch_norm_params = {'is_training': is_training, 'decay': 0.9, 'updates_collections': None}
-    with slim.arg_scope([slim.conv2d, slim.fully_connected],
-                        normalizer_fn=slim.batch_norm,
-                        normalizer_params=batch_norm_params):
-        x = tf.reshape(inputs, [-1, 28, 28, 1])
+def CNN():
+    model = models.Sequential([
+        #imagem do canal de entrada 28x28x1, ou seja, apenas 1 canal de cor
+        #como é classificação de dígitos, não precisamos de mais canais
+        #se fosse uma imagem colorida, teríamos 3 canais (RGB)
+        layers.Input(shape=(28, 28, 1)),
 
-        # For slim.conv2d, default argument values are like
-        # normalizer_fn = None, normalizer_params = None, <== slim.arg_scope changes these arguments
-        # padding='SAME', activation_fn=nn.relu,
-        # weights_initializer = initializers.xavier_initializer(),
-        # biases_initializer = init_ops.zeros_initializer,
-        net = slim.conv2d(x, 32, [5, 5], scope='conv1')
-        net = slim.max_pool2d(net, [2, 2], scope='pool1')
-        net = slim.conv2d(net, 64, [5, 5], scope='conv2')
-        net = slim.max_pool2d(net, [2, 2], scope='pool2')
-        net = slim.flatten(net, scope='flatten3')
+        #primeira camada convolucional com 32 filtros, kernel de 5x5
+        #função de ativação ReLU elimina valores negativos, evitando problemas de gradiente
+        #padding "same" mantém o tamanho da imagem, ou seja, 28x28
+        layers.Conv2D(32, (5, 5), activation="relu", padding="same"),
+        #reduz o tamanho da imagem pela metade, ou seja, de 28x28x32 para 14x14x32
+        layers.MaxPooling2D((2, 2)),
 
-        # For slim.fully_connected, default argument values are like
-        # activation_fn = nn.relu,
-        # normalizer_fn = None, normalizer_params = None, <== slim.arg_scope changes these arguments
-        # weights_initializer = initializers.xavier_initializer(),
-        # biases_initializer = init_ops.zeros_initializer,
-        net = slim.fully_connected(net, 1024, scope='fc3')
-        net = slim.dropout(net, is_training=is_training, scope='dropout3')  # 0.5 by default
-        outputs = slim.fully_connected(net, 10, activation_fn=None, normalizer_fn=None, scope='fco')
-    return outputs
+        layers.Conv2D(64, (5, 5), activation="relu", padding="same"),
+        layers.MaxPooling2D((2, 2)),
+
+        #transforma as camadas convolucionais em um vetor unidimensional para a camada densa
+        layers.Flatten(),
+        layers.Dense(1024, activation="relu"),
+        layers.Dropout(0.5),
+
+        layers.Dense(10, activation="softmax")
+    ])
+
+    return model
