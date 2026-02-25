@@ -10,7 +10,7 @@ BATCH_SIZE = 50
 #número de vezes que o modelo verá todo o conjunto de treinamento durante o processo
 EPOCHS = 10
 
-MODEL_PATH = "model/mnist_cnn3.h5"
+MODEL_PATH = "model/mnist_cnn4.h5"
 LOG_DIR = "logs/train"
 
 def train():

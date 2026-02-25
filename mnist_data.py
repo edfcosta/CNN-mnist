@@ -5,7 +5,7 @@ import numpy as np
 IMAGE_SIZE = 28
 NUM_CHANNELS = 1
 NUM_LABELS = 10
-VALIDATION_SIZE = 5000
+VALIDATION_SIZE = 5000 #mnist tem 70000 amostras
 
 def prepare_MNIST_data():
     (x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()

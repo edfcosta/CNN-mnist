@@ -9,7 +9,7 @@ CNN with 4 layers has following architecture.
 + input layer : 784 nodes (MNIST images size)
 + first convolution layer : 5x5x32
 + first max-pooling layer
-+ second convolution layer : 5x5x64
++ second convolution layer : 5x5x64 -> 3x3x64
 + second max-pooling layer
 + third fully-connected layer : 1024 nodes
 + output layer : 10 nodes (number of class for MNIST)
@@ -17,21 +17,6 @@ CNN with 4 layers has following architecture.
 ## Tools for improving CNN performance
 
 The following techniques are employed to imporve performance of CNN.
-
-### Train
-#### 1. Data augmentation
-
-The number of train-data is increased to 5 times by means of</br>
-+ Random rotation : each image is rotated by random degree in ranging [-15°, +15°].
-+ Random shift : each image is randomly shifted by a value ranging [-2pix, +2pix] at both axises.
-+ Zero-centered normalization : a pixel value is subtracted by (PIXEL_DEPTH/2) and divided by PIXEL_DEPTH.
-
-#### 2. Parameter initializers
-+ Weight initializer : xaiver initializer
-+ Bias initializer : constant (zero) initializer
-  
-#### 3. Batch normalization
-All convolution/fully-connected layers use batch normalization.
 
 #### 4. Dropout
 The third fully-connected layer employes dropout technique.
@@ -72,8 +57,8 @@ CNN with the same hyper-parameters has been trained 30 times, and gives the foll
 ## After update to Tensorflow 2.20.0
 
 + After the update to Tensorflow 2.20.0: **99.18%** of accuracy.</br>(the model is saved in "model/mnist_cnn.h5".)
-+ Adjusting de second layer with kernel 5x5 to 3x3: **99.23%** of accuracy.</br>(the model is saved in "model/mnist_cnn2.h5".)
-+ Reduce the number of neurons from 1024 to 256: **99.27%** of accuracy.</br>(the model is saved in "model/mnist_cnn3.h5".)
++ +Adjusting de second layer with kernel 5x5 to 3x3: **99.23%** of accuracy.</br>(the model is saved in "model/mnist_cnn2.h5".)
++ +Reduce the number of neurons from 1024 to 512: **99.14%** of accuracy.</br>(the model is saved in "model/mnist_cnn3.h5".)
 
 + Diagram of convolution:
 <div style="background-color:white; display:inline-block; padding:10px">

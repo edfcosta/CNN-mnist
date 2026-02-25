@@ -16,13 +16,17 @@ def CNN():
         #reduz o tamanho da imagem pela metade, ou seja, de 28x28x32 para 14x14x32
         layers.MaxPooling2D((2, 2), strides=(2, 2)),
 
+        #Aqui eu diminui o tamanho do kernel de 5x5 para 3x3
         layers.Conv2D(64, (3, 3), strides=(1, 1), activation="relu", padding="same"),
-        layers.MaxPooling2D((2, 2), strides=(1, 1)),                                            #tem que rodar dnv pq mudei aquiii
+        layers.MaxPooling2D((2, 2), strides=(2, 2)),
 
 
         #transforma as camadas convolucionais em um vetor unidimensional para a camada densa 3136
         layers.Flatten(),
-        layers.Dense(256, activation="relu"),
+        #Reduzi o numero de neuronios para 512
+        #Antes eram 1024, mas 3136x1024 = 3.2 milhões de parâmetros
+        #o que é muito para um dataset pequeno como o MNIST
+        layers.Dense(512, activation="relu"),
         layers.Dropout(0.5),
 
         layers.Dense(10, activation="softmax")

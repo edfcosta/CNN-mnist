@@ -2,7 +2,7 @@
 import tensorflow as tf
 import mnist_data
 
-MODEL_PATH = "model/mnist_cnn3.h5"
+MODEL_PATH = "model/mnist_cnn4.h5"
 
 def test():
     _, _, _, _, x_test, y_test = mnist_data.prepare_MNIST_data()
