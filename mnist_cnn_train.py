@@ -5,10 +5,12 @@ from tensorflow.keras.callbacks import ModelCheckpoint, TensorBoard
 import mnist_data
 import cnn_model
 
+#quantidade de amostras processadas antes de atualizar os pesos do modelo
 BATCH_SIZE = 50
+#número de vezes que o modelo verá todo o conjunto de treinamento durante o processo
 EPOCHS = 10
 
-MODEL_PATH = "model/mnist_cnn.h5"
+MODEL_PATH = "model/mnist_cnn3.h5"
 LOG_DIR = "logs/train"
 
 def train():

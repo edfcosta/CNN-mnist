@@ -71,7 +71,9 @@ CNN with the same hyper-parameters has been trained 30 times, and gives the foll
 
 ## After update to Tensorflow 2.20.0
 
-+ After the update to Tensorflow 2.20.0: **99.10%** of accuracy.</br>(the model is saved in "model/mnist_cnn.h5".)
++ After the update to Tensorflow 2.20.0: **99.18%** of accuracy.</br>(the model is saved in "model/mnist_cnn.h5".)
++ Adjusting de second layer with kernel 5x5 to 3x3: **99.23%** of accuracy.</br>(the model is saved in "model/mnist_cnn2.h5".)
++ Reduce the number of neurons from 1024 to 256: **99.27%** of accuracy.</br>(the model is saved in "model/mnist_cnn3.h5".)
 
 + Diagram of convolution:
 <div style="background-color:white; display:inline-block; padding:10px">
